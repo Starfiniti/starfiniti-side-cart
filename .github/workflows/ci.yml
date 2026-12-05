@@ -129,7 +129,12 @@ jobs:
                   mkdir -p /tmp/wordpress/wp-content/plugins/starfiniti-cart
                   rsync -a --exclude=.git --exclude=dist --exclude=node_modules --exclude=vendor "$GITHUB_WORKSPACE/" /tmp/wordpress/wp-content/plugins/starfiniti-cart/
                   composer install --working-dir=/tmp/wordpress/wp-content/plugins/starfiniti-cart --no-dev --no-interaction --optimize-autoloader
+                  # WP-CLI 3 activates plugins as an admin request. A freshly activated WooCommerce redirects that
+                  # request to its setup wizard and the process ends quietly with code 0, the plugin left inactive.
+                  wp transient delete _wc_activation_redirect --path=/tmp/wordpress
+                  wp option update woocommerce_onboarding_profile '{"skipped":true}' --format=json --path=/tmp/wordpress
                   wp plugin activate starfiniti-cart --path=/tmp/wordpress
+                  wp plugin is-active starfiniti-cart --path=/tmp/wordpress
                   wp eval 'if ( ! class_exists( "Starfiniti\\Cart\\Plugin" ) || ! Starfiniti\Cart\Plugin::instance()->is_ready() || 1 !== did_action( "sfcart_loaded" ) ) { exit( 1 ); }' --path=/tmp/wordpress
                   wp option update woocommerce_custom_orders_table_enabled yes --path=/tmp/wordpress
                   wp eval-file "$GITHUB_WORKSPACE/tests/integration/wp-cli-smoke.php" --path=/tmp/wordpress
