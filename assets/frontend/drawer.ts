@@ -4,6 +4,7 @@ import { dispatchCartEvent, SFCART_EVENTS } from './events';
 import { OperationQueue } from './operation-queue';
 import type {
 	AppliedCoupon,
+	CartFee,
 	CartItem,
 	CartNotice,
 	CartState,
@@ -579,6 +580,7 @@ export class DrawerController {
 			'[data-sfcart-tax]',
 			this.config.behavior.showTax ? state.tax : ''
 		);
+		this.renderFees( state.fees ?? [] );
 
 		this.required< HTMLAnchorElement >( '[data-sfcart-checkout]' ).href =
 			state.urls.checkout;
@@ -1368,6 +1370,33 @@ export class DrawerController {
 		if ( busy && ! this.state ) {
 			this.loading.hidden = false;
 		}
+	}
+
+	/**
+	 * List the fees that are in the total (a fee for the payment method), one row each before the total, so the
+	 * rows add up to it.
+	 *
+	 * @param fees Fees of the cart, as the server lists them.
+	 */
+	private renderFees( fees: CartFee[] ): void {
+		const grand = this.required< HTMLElement >(
+			'.sfcart-total-row--grand'
+		);
+
+		this.root
+			.querySelectorAll( '[data-sfcart-fee-row]' )
+			.forEach( ( row ) => row.remove() );
+
+		fees.forEach( ( fee ) => {
+			const row = createElement( 'div', 'sfcart-total-row' );
+
+			row.setAttribute( 'data-sfcart-fee-row', '' );
+			row.append(
+				createElement( 'dt', '', fee.name ),
+				createElement( 'dd', '', fee.amount )
+			);
+			grand.before( row );
+		} );
 	}
 
 	private setOptionalRow(

@@ -82,6 +82,41 @@ final class CartStateTest extends TestCase {
 		self::assertSame( 'Calculated at checkout', CartState::shipping_text( $cart ) );
 	}
 
+	/** A fee in the total (cash on delivery) is listed with its tax, so the rows add up to the total. */
+	public function test_fees_in_the_total_are_listed_with_tax(): void {
+		$cart       = new WC_Cart();
+		$cart->fees = array(
+			(object) array(
+				'name'  => 'Cash on delivery',
+				'total' => 0.82,
+				'tax'   => 0.18,
+			),
+			(object) array(
+				'name'  => 'Nothing',
+				'total' => 0.0,
+				'tax'   => 0.0,
+			),
+		);
+
+		self::assertSame(
+			array(
+				array(
+					'name'   => 'Cash on delivery',
+					'amount' => "1,00\u{00a0}€",
+				),
+			),
+			CartState::fees( $cart )
+		);
+
+		$cart->prices_including_tax = false;
+		self::assertSame( "0,82\u{00a0}€", CartState::fees( $cart )[0]['amount'] );
+	}
+
+	/** A cart without fees lists none. */
+	public function test_a_cart_without_fees_lists_none(): void {
+		self::assertSame( array(), CartState::fees( new WC_Cart() ) );
+	}
+
 	/** The item count label is pluralized by WordPress, not by the frontend. */
 	public function test_item_count_label_uses_the_plural_translation(): void {
 		$GLOBALS['sfcart_test_hooks'] = array();

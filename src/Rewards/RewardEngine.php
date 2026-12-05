@@ -372,17 +372,21 @@ final class RewardEngine {
 	/**
 	 * Calculate the qualifying value without shipping and without reward feedback loops.
 	 *
+	 * The total counts what WooCommerce counts for its own free shipping minimum: the products after discounts, with
+	 * tax. Fees stay out. A fee for the payment method (cash on delivery) is not something the buyer spends on the
+	 * order, and with it the drawer promised free delivery a fee earlier than the checkout gave it.
+	 *
 	 * @param WC_Cart              $cart     Active cart.
 	 * @param array<string, mixed> $settings Reward settings.
+	 *
+	 * @internal Public for isolated regression tests.
 	 */
-	private static function qualifying_amount( WC_Cart $cart, array $settings ): float {
+	public static function qualifying_amount( WC_Cart $cart, array $settings ): float {
 		if ( 'total' !== $settings['calculation_mode'] ) {
 			$amount = (float) $cart->get_subtotal();
 		} else {
 			$amount    = (float) $cart->get_cart_contents_total();
 			$amount   += (float) $cart->get_cart_contents_tax();
-			$amount   += (float) $cart->get_fee_total();
-			$amount   += (float) $cart->get_fee_tax();
 			$discounts = $cart->get_coupon_discount_totals();
 			$taxes     = $cart->get_coupon_discount_tax_totals();
 			foreach ( self::managed_coupons() as $code ) {

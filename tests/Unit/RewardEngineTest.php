@@ -65,6 +65,29 @@ final class RewardEngineTest extends TestCase {
 	}
 
 	/**
+	 * The total counts the products after discounts with tax, as WooCommerce does for its free shipping minimum.
+	 * A fee for the payment method (cash on delivery) does not bring free delivery closer.
+	 */
+	public function test_total_counts_products_with_tax_and_no_fees(): void {
+		$cart                 = new \WC_Cart();
+		$cart->contents_total = 18.95;
+		$cart->contents_tax   = 4.17;
+		$cart->fee_total      = 0.82;
+		$cart->fee_tax        = 0.18;
+
+		self::assertEqualsWithDelta( 23.12, RewardEngine::qualifying_amount( $cart, array( 'calculation_mode' => 'total' ) ), 0.001 );
+	}
+
+	/** The subtotal mode keeps counting the subtotal WooCommerce reports. */
+	public function test_subtotal_mode_counts_the_subtotal(): void {
+		$cart            = new \WC_Cart();
+		$cart->subtotal  = 18.95;
+		$cart->fee_total = 0.82;
+
+		self::assertEqualsWithDelta( 18.95, RewardEngine::qualifying_amount( $cart, array( 'calculation_mode' => 'subtotal' ) ), 0.001 );
+	}
+
+	/**
 	 * Build calculated package rates.
 	 *
 	 * @param bool $with_free_shipping Whether WooCommerce's free_shipping method is available.

@@ -49,6 +49,7 @@ final class CartState {
 			'total'            => self::plain_text( $cart->get_total() ),
 			'shipping'         => self::shipping_text( $cart ),
 			'tax'              => self::tax_text( $cart ),
+			'fees'             => self::fees( $cart ),
 			'notices'          => $notices,
 			'recommendations'  => RecommendationEngine::snapshot( $cart ),
 			'rewards'          => RewardEngine::snapshot( $cart ),
@@ -228,6 +229,41 @@ final class CartState {
 		}
 
 		return false;
+	}
+
+	/**
+	 * Return the fees WooCommerce adds to the total, each with its name and amount.
+	 *
+	 * A fee for the payment method (cash on delivery) is in the cart total once the buyer picked that method at the
+	 * checkout. Listed as rows, the rows of the drawer add up to its total, as on the cart page of WooCommerce. The
+	 * amount includes tax where the store shows prices with tax.
+	 *
+	 * @param WC_Cart $cart Active WooCommerce cart after calculate_totals().
+	 * @return list<array{name: string, amount: string}>
+	 *
+	 * @internal Public for isolated regression tests.
+	 */
+	public static function fees( WC_Cart $cart ): array {
+		$fees = array();
+
+		foreach ( $cart->get_fees() as $fee ) {
+			$amount = (float) $fee->total;
+
+			if ( $cart->display_prices_including_tax() ) {
+				$amount += (float) $fee->tax;
+			}
+
+			if ( 0.0 === round( $amount, 6 ) ) {
+				continue;
+			}
+
+			$fees[] = array(
+				'name'   => self::plain_text( (string) $fee->name ),
+				'amount' => self::plain_text( wc_price( $amount ) ),
+			);
+		}
+
+		return $fees;
 	}
 
 	/**

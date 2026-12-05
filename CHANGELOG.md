@@ -2,6 +2,11 @@
 
 All notable changes to Starfiniti Cart for WooCommerce are documented here.
 
+## 1.5.1 - 2026-12-05
+
+- Counts what WooCommerce counts for its free shipping minimum when a reward milestone uses the cart total: the products after discounts, with tax, and no fees. A fee for the payment method (cash on delivery) had brought free delivery closer in the drawer than at the checkout.
+- Lists every fee in the total (a fee for the payment method, for example) as a row of its own before the total, so the rows of the drawer add up to it, as on the cart page of WooCommerce. The amount includes tax where the store shows prices with tax.
+
 ## 1.5.0 - 2026-09-28
 
 - Matches the drawer shipping line to the cart total: estimated or free shipping that WooCommerce already includes in the total is now shown, and “Calculated at checkout” appears only when shipping is not part of the total.

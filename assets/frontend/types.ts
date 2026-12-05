@@ -126,6 +126,11 @@ export type SpecialAddonState = {
 	product: SpecialAddonProduct | null;
 };
 
+export type CartFee = {
+	name: string;
+	amount: string;
+};
+
 export type CartState = {
 	cart_hash: string;
 	item_count: number;
@@ -138,6 +143,7 @@ export type CartState = {
 	total: string;
 	shipping: string;
 	tax: string;
+	fees?: CartFee[];
 	notices: CartNotice[];
 	recommendations: RecommendationsState;
 	rewards: RewardsState;

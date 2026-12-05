@@ -69,6 +69,57 @@ if ( ! class_exists( 'WC_Cart' ) ) {
 		public function get_cart_shipping_total(): string {
 			return $this->shipping_total;
 		}
+
+		/** @var list<object> Fees as WooCommerce keeps them: name, total, tax. */
+		public array $fees = array();
+		public bool $prices_including_tax = true;
+		public float $subtotal = 0.0;
+		public float $contents_total = 0.0;
+		public float $contents_tax = 0.0;
+		public float $fee_total = 0.0;
+		public float $fee_tax = 0.0;
+
+		public function get_fees(): array {
+			return $this->fees;
+		}
+
+		public function display_prices_including_tax(): bool {
+			return $this->prices_including_tax;
+		}
+
+		public function get_subtotal(): float {
+			return $this->subtotal;
+		}
+
+		public function get_cart_contents_total(): float {
+			return $this->contents_total;
+		}
+
+		public function get_cart_contents_tax(): float {
+			return $this->contents_tax;
+		}
+
+		public function get_fee_total(): float {
+			return $this->fee_total;
+		}
+
+		public function get_fee_tax(): float {
+			return $this->fee_tax;
+		}
+
+		public function get_coupon_discount_totals(): array {
+			return array();
+		}
+
+		public function get_coupon_discount_tax_totals(): array {
+			return array();
+		}
+	}
+}
+
+if ( ! function_exists( 'wc_price' ) ) {
+	function wc_price( float $price ): string {
+		return '<span class="amount"><bdi>' . number_format( $price, 2, ',', '.' ) . '&nbsp;<span>&euro;</span></bdi></span>';
 	}
 }
 
