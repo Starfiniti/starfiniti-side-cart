@@ -21,7 +21,7 @@ final class Quantity {
 	 * @return array{editable: bool, min: int, max: int|null, step: int}
 	 */
 	public static function limits( WC_Product $product ): array {
-		$arguments = wc_get_quantity_input_args( array(), $product );
+		$arguments = function_exists( 'wc_get_quantity_input_args' ) ? wc_get_quantity_input_args( array(), $product ) : self::input_args( $product );
 		$minimum   = max( 0, (int) ( $arguments['min_value'] ?? 1 ) );
 		$maximum   = (int) ( $arguments['max_value'] ?? 0 );
 		$step      = (int) ( $arguments['step'] ?? 1 );
@@ -32,6 +32,23 @@ final class Quantity {
 			'max'      => $maximum > 0 ? $maximum : null,
 			'step'     => $step > 0 ? $step : 1,
 		);
+	}
+
+	/**
+	 * The quantity arguments where WooCommerce has no wc_get_quantity_input_args() yet (before 10.1): the
+	 * limits of the product and the filters that woocommerce_quantity_input() applies to them.
+	 *
+	 * @param WC_Product $product Product represented by the cart item.
+	 * @return array<string, mixed>
+	 */
+	private static function input_args( WC_Product $product ): array {
+		$arguments = array(
+			'min_value' => apply_filters( 'woocommerce_quantity_input_min', $product->get_min_purchase_quantity(), $product ),
+			'max_value' => apply_filters( 'woocommerce_quantity_input_max', $product->get_max_purchase_quantity(), $product ),
+			'step'      => apply_filters( 'woocommerce_quantity_input_step', 1, $product ),
+		);
+
+		return (array) apply_filters( 'woocommerce_quantity_input_args', $arguments, $product );
 	}
 
 	/**

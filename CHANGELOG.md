@@ -2,6 +2,10 @@
 
 All notable changes to Starfiniti Cart for WooCommerce are documented here.
 
+## 1.5.2 - 2026-12-07
+
+- Works out the quantity limits of a cart item on WooCommerce before 10.1 too, which has no `wc_get_quantity_input_args()`: the drawer showed "The cart could not be refreshed" and listed nothing there. The limits come from the product and the same quantity filters WooCommerce applies to its quantity field. The check on real WooCommerce 9.0 now reads the limits of a product.
+
 ## 1.5.1 - 2026-12-05
 
 - Counts what WooCommerce counts for its free shipping minimum when a reward milestone uses the cart total: the products after discounts, with tax, and no fees. A fee for the payment method (cash on delivery) had brought free delivery closer in the drawer than at the checkout.

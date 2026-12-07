@@ -12,6 +12,7 @@ use Starfiniti\Cart\Analytics\Repository;
 use Starfiniti\Cart\Analytics\Tables;
 use Starfiniti\Cart\Analytics\Time;
 use Starfiniti\Cart\Cart\ProductSnapshot;
+use Starfiniti\Cart\Cart\Quantity;
 use Starfiniti\Cart\Plugin;
 use Starfiniti\Cart\Settings;
 
@@ -41,6 +42,8 @@ $product_id = $product->save();
 $assert( $product_id > 0, 'WooCommerce product could not be created.' );
 $stored_product = wc_get_product( $product_id );
 $assert( $stored_product instanceof WC_Product && ProductSnapshot::is_supported( $stored_product ), 'Simple WooCommerce product is not drawer-compatible.' );
+$limits = Quantity::limits( $stored_product );
+$assert( 1 === $limits['min'] && 10 === $limits['max'] && 1 === $limits['step'] && $limits['editable'], 'Quantity limits of a product with 10 in stock are wrong on this WooCommerce.' );
 
 $event_id = Repository::upsert_conversion(
 	array(
