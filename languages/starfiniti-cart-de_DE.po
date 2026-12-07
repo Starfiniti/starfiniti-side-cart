@@ -1,0 +1,340 @@
+# German translation of Starfiniti Cart for WooCommerce.
+# Copyright (C) 2026 Starfiniti
+# This file is distributed under the same license as the Starfiniti Cart for WooCommerce plugin (GPL-3.0-or-later).
+# Covers every shopper-facing string; administration strings are not translated yet.
+msgid ""
+msgstr ""
+"Project-Id-Version: Starfiniti Cart for WooCommerce\n"
+"Report-Msgid-Bugs-To: https://github.com/Starfiniti/starfiniti-side-cart/issues\n"
+"Language-Team: German\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: starfiniti-cart\n"
+
+#: src/AddOn/SpecialAddOn.php:135
+msgid "That special add-on is no longer available."
+msgstr "Diese Zusatzoption ist nicht mehr verfügbar."
+
+#: src/AddOn/SpecialAddOn.php:309
+msgid "That special add-on is unavailable."
+msgstr "Diese Zusatzoption ist nicht verfügbar."
+
+#: src/AddOn/SpecialAddOn.php:321 src/AddOn/SpecialAddOn.php:335
+msgid "Choose an available add-on variation."
+msgstr "Wählen Sie eine verfügbare Variante der Zusatzoption."
+
+#: src/AddOn/SpecialAddOn.php:328
+msgid "Choose all add-on options before selecting it."
+msgstr "Wählen Sie zuerst alle Optionen der Zusatzoption."
+
+#: src/AddOn/SpecialAddOn.php:367
+msgid "That special add-on could not be added."
+msgstr "Die Zusatzoption konnte nicht hinzugefügt werden."
+
+#: src/Ajax/CartController.php:76
+msgid "Choose a valid cart item quantity."
+msgstr "Wählen Sie eine gültige Menge."
+
+#: src/Ajax/CartController.php:82 src/Ajax/CartController.php:169
+msgid "That cart item could not be found."
+msgstr "Der Artikel wurde im Warenkorb nicht gefunden."
+
+#: src/Ajax/CartController.php:88 src/Ajax/CartController.php:255
+msgid "That product is unavailable."
+msgstr "Dieses Produkt ist nicht verfügbar."
+
+#: src/Ajax/CartController.php:92
+msgid "This cart item has a fixed quantity."
+msgstr "Die Menge dieses Artikels kann nicht geändert werden."
+
+#: src/Ajax/CartController.php:98
+msgid "Choose a whole-number cart item quantity."
+msgstr "Die Menge muss eine ganze Zahl sein."
+
+#: src/Ajax/CartController.php:110
+msgid "The cart item quantity could not be updated."
+msgstr "Die Menge konnte nicht geändert werden."
+
+#: src/Ajax/CartController.php:122
+#, php-format
+msgid "“%s” was updated."
+msgstr "„%s“ wurde aktualisiert."
+
+#: src/Ajax/CartController.php:145
+msgid "Special add-on selected."
+msgstr "Zusatzoption ausgewählt."
+
+#: src/Ajax/CartController.php:146
+msgid "Special add-on removed."
+msgstr "Zusatzoption entfernt."
+
+#: src/Ajax/CartController.php:173
+msgid "This reward gift cannot be removed."
+msgstr "Dieses Geschenk kann nicht entfernt werden."
+
+#: src/Ajax/CartController.php:191
+msgid "Coupons are not enabled for this store."
+msgstr "Dieser Shop nimmt keine Gutscheine an."
+
+#: src/Ajax/CartController.php:197
+msgid "Enter a coupon code."
+msgstr "Geben Sie einen Gutscheincode ein."
+
+#: src/Ajax/CartController.php:202
+msgid "That coupon could not be applied."
+msgstr "Der Gutschein konnte nicht angewendet werden."
+
+#: src/Ajax/CartController.php:225
+msgid "That coupon is not applied to the cart."
+msgstr "Dieser Gutschein ist im Warenkorb nicht angewendet."
+
+#: src/Ajax/CartController.php:228
+msgid "Coupon removed."
+msgstr "Gutschein entfernt."
+
+#: src/Ajax/CartController.php:249
+msgid "That recommendation is no longer available."
+msgstr "Dieses empfohlene Produkt ist nicht mehr verfügbar."
+
+#: src/Ajax/CartController.php:280
+msgid "That product could not be added to your cart."
+msgstr "Das Produkt konnte nicht in den Warenkorb gelegt werden."
+
+#: src/Ajax/CartController.php:294
+#, php-format
+msgid "“%s” was added to your cart."
+msgstr "„%s“ wurde in den Warenkorb gelegt."
+
+#: src/Ajax/CartController.php:308 src/Ajax/CartController.php:336
+msgid "Too many cart events were received. Try again later."
+msgstr "Zu viele Anfragen. Versuchen Sie es später erneut."
+
+#: src/Ajax/CartController.php:333
+msgid "That analytics event is not supported."
+msgstr "Dieses Ereignis wird nicht unterstützt."
+
+#: src/Ajax/CartController.php:353
+msgid "The cart event could not be recorded."
+msgstr "Das Ereignis konnte nicht gespeichert werden."
+
+#: src/Ajax/CartController.php:422
+msgid "Choose an available product variation."
+msgstr "Wählen Sie eine verfügbare Produktvariante."
+
+#: src/Ajax/CartController.php:428
+msgid "Choose options for this product before adding it."
+msgstr "Wählen Sie vor dem Hinzufügen die Produktoptionen."
+
+#: src/Ajax/CartController.php:457
+#, php-format
+msgid "The minimum allowed quantity is %s."
+msgstr "Die Mindestmenge ist %s."
+
+#: src/Ajax/CartController.php:462
+#, php-format
+msgid "The maximum allowed quantity is %s."
+msgstr "Die Höchstmenge ist %s."
+
+#: src/Ajax/CartController.php:467
+#, php-format
+msgid "Quantity must increase in steps of %s."
+msgstr "Die Menge ändert sich in Schritten von %s."
+
+#: src/Ajax/CartController.php:474
+msgid "That quantity is not available."
+msgstr "Diese Menge ist nicht vorrätig."
+
+#: src/Ajax/CartController.php:491
+#, php-format
+msgid "Only %s is currently available."
+msgstr "Derzeit sind nur %s verfügbar."
+
+#: src/Ajax/CartController.php:504
+msgid "The cart item could not be removed."
+msgstr "Der Artikel konnte nicht entfernt werden."
+
+#: src/Ajax/CartController.php:515
+#, php-format
+msgid "“%s” was removed from your cart."
+msgstr "„%s“ wurde aus dem Warenkorb entfernt."
+
+#: src/Ajax/CartController.php:526 src/Cart/CartState.php:33
+msgid "The WooCommerce cart is unavailable."
+msgstr "Der Warenkorb ist derzeit nicht verfügbar."
+
+#: src/Ajax/CartController.php:540
+msgid "Your cart session expired. Refresh the page and try again."
+msgstr "Ihre Warenkorb-Sitzung ist abgelaufen. Laden Sie die Seite neu und versuchen Sie es erneut."
+
+#: src/Ajax/CartController.php:603
+msgid "The cart could not be refreshed."
+msgstr "Der Warenkorb konnte nicht neu geladen werden."
+
+#: src/Ajax/CartController.php:628
+msgid "The cart could not be updated. Please try again."
+msgstr "Der Warenkorb konnte nicht aktualisiert werden. Bitte versuchen Sie es erneut."
+
+#: src/Analytics/Privacy.php:76 src/Analytics/Privacy.php:92 src/Analytics/Privacy.php:114
+msgid "Starfiniti Cart analytics"
+msgstr "Starfiniti Cart Analyse"
+
+#: src/Cart/CartState.php:76
+#, php-format
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "%d Artikel"
+msgstr[1] "%d Artikel"
+
+#: src/Cart/CartState.php:114 src/Rewards/RewardEngine.php:575
+msgid "Free gift"
+msgstr "Geschenk"
+
+#: src/Cart/CartState.php:114 src/Frontend/Markup.php:132
+msgid "Special add-on"
+msgstr "Sonderangebot"
+
+#: src/Cart/CartState.php:214
+msgid "Calculated at checkout"
+msgstr "Wird an der Kasse berechnet"
+
+#: src/Frontend/Frontend.php:80
+msgid "item"
+msgstr "Artikel"
+
+#: src/Frontend/Frontend.php:81
+msgid "items"
+msgstr "Artikel"
+
+#: src/Frontend/Frontend.php:83
+#, php-format
+msgid "Decrease quantity for %s"
+msgstr "Menge verringern: %s"
+
+#: src/Frontend/Frontend.php:85
+#, php-format
+msgid "Increase quantity for %s"
+msgstr "Menge erhöhen: %s"
+
+#: src/Frontend/Frontend.php:87
+#, php-format
+msgid "Quantity for %s"
+msgstr "Menge: %s"
+
+#: src/Frontend/Frontend.php:89
+#, php-format
+msgid "Remove %s from cart"
+msgstr "Aus dem Warenkorb entfernen: %s"
+
+#: src/Frontend/Frontend.php:91
+#, php-format
+msgid "Remove coupon %s"
+msgstr "Gutschein %s entfernen"
+
+#: src/Frontend/Frontend.php:93
+#, php-format
+msgid "You save %1$s (%2$d%%)"
+msgstr "Sie sparen %1$s (%2$d %%)"
+
+#: src/Frontend/Frontend.php:95
+msgid "The cart could not be refreshed. Please try again."
+msgstr "Der Warenkorb konnte nicht neu geladen werden. Bitte versuchen Sie es erneut."
+
+#: src/Frontend/Frontend.php:96
+msgid "Add to cart"
+msgstr "In den Warenkorb"
+
+#: src/Frontend/Frontend.php:97
+msgid "Choose options"
+msgstr "Optionen wählen"
+
+#: src/Frontend/Frontend.php:99
+#, php-format
+msgid "Choose %s"
+msgstr "%s wählen"
+
+#: src/Frontend/Frontend.php:100
+msgid "Select add-on"
+msgstr "Zusatzoption wählen"
+
+#: src/Frontend/Frontend.php:101
+msgid "Previous recommendation"
+msgstr "Vorherige Empfehlung"
+
+#: src/Frontend/Frontend.php:102
+msgid "Next recommendation"
+msgstr "Nächste Empfehlung"
+
+#: src/Frontend/Frontend.php:103
+msgid "Your cart session expired. Refreshing the cart…"
+msgstr "Ihre Warenkorb-Sitzung ist abgelaufen. Der Warenkorb wird neu geladen …"
+
+#: src/Frontend/Markup.php:28 src/Frontend/Markup.php:72
+msgid "Open cart"
+msgstr "Warenkorb öffnen"
+
+#: src/Frontend/Markup.php:88
+msgid "View cart"
+msgstr "Warenkorb ansehen"
+
+#: src/Frontend/Markup.php:97
+msgid "Your cart"
+msgstr "Ihr Warenkorb"
+
+#: src/Frontend/Markup.php:100
+msgid "Close cart"
+msgstr "Warenkorb schließen"
+
+#: src/Frontend/Markup.php:110
+msgid "Loading your cart…"
+msgstr "Warenkorb wird geladen …"
+
+#: src/Frontend/Markup.php:119
+msgid "Your cart is empty"
+msgstr "Ihr Warenkorb ist leer"
+
+#: src/Frontend/Markup.php:120
+msgid "Add something you love and it will appear here."
+msgstr "Legen Sie etwas hinein, das Ihnen gefällt, dann erscheint es hier."
+
+#: src/Frontend/Markup.php:121 src/Frontend/Markup.php:177
+msgid "Continue shopping"
+msgstr "Weiter einkaufen"
+
+#: src/Frontend/Markup.php:124
+msgid "Cart rewards"
+msgstr "Belohnungen im Warenkorb"
+
+#: src/Frontend/Markup.php:131
+msgid "Cart items"
+msgstr "Artikel im Warenkorb"
+
+#: src/Frontend/Markup.php:143 src/Frontend/Markup.php:145
+msgid "Coupon code"
+msgstr "Gutscheincode"
+
+#: src/Frontend/Markup.php:146
+msgid "Apply"
+msgstr "Anwenden"
+
+#: src/Frontend/Markup.php:170
+msgid "Proceed to checkout"
+msgstr "Zur Kasse"
+
+#: src/Frontend/Markup.php:195
+msgid "Express checkout"
+msgstr "Express-Kasse"
+
+#: src/Rewards/RewardEngine.php:193
+msgid "Reward: Free shipping"
+msgstr "Kostenloser Versand"
+
+#: src/Rewards/RewardEngine.php:574
+msgid "Discount"
+msgstr "Rabatt"
+
+#: src/Rewards/RewardEngine.php:576
+msgid "Free shipping"
+msgstr "Kostenloser Versand"

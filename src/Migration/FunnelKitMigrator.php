@@ -43,6 +43,9 @@ final class FunnelKitMigrator {
 	/** Atomic request lock option. */
 	public const LOCK_OPTION = 'sfcart_funnelkit_migration_lock';
 
+	/** Words FunnelKit Cart ships in English, lower case and without the closing mark. */
+	private const LEGACY_ENGLISH = array( 'your cart', 'cart', 'close', 'your cart is empty', 'continue shopping', 'start shopping', 'shop now', 'coupon code', 'enter coupon code', 'apply', 'checkout', 'proceed to checkout', 'view cart' );
+
 	/**
 	 * Return migration status without changing data.
 	 *
@@ -344,7 +347,32 @@ final class FunnelKitMigrator {
 			),
 		);
 
-		return Settings::sanitize( $settings );
+		// FunnelKit Cart shows no special add-on until a product is chosen for it, so neither does this cart.
+		if ( $settings['special_addon']['product_id'] <= 0 ) {
+			$settings['special_addon']['enabled'] = false;
+		}
+
+		// The English words FunnelKit Cart ships stay out, so the cart speaks the language of the store.
+		foreach ( $settings['language'] as $key => $words ) {
+			if ( in_array( strtolower( (string) preg_replace( '/[\s.!…]+$/u', '', (string) $words ) ), self::LEGACY_ENGLISH, true ) ) {
+				$settings['language'][ $key ] = '';
+			}
+		}
+
+		$settings = Settings::sanitize( $settings );
+
+		// A floating button FunnelKit Cart drew in colors that cannot be told apart gets the colors of this cart.
+		// FunnelKit Cart has no hover color of its own: where the one of this cart does not suit, the button keeps its color.
+		$errors = Settings::validation_errors( $settings );
+		if ( isset( $errors['design.floating_icon_color'] ) ) {
+			foreach ( array( 'floating_background', 'floating_hover', 'floating_icon_color' ) as $key ) {
+				$settings['design'][ $key ] = $defaults['design'][ $key ];
+			}
+		} elseif ( isset( $errors['design.floating_hover'] ) ) {
+			$settings['design']['floating_hover'] = $settings['design']['floating_background'];
+		}
+
+		return $settings;
 	}
 
 	/**

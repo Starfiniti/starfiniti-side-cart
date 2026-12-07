@@ -80,6 +80,48 @@ final class MigrationTest extends TestCase {
 		self::assertSame( 'after_checkout', $settings['upsells']['placement'] );
 	}
 
+	/** What FunnelKit Cart kept but never showed stays out, and its English words leave room for the translation. */
+	public function test_settings_funnelkit_kept_but_never_showed_stay_out(): void {
+		$settings = FunnelKitMigrator::transform_settings(
+			array(
+				'enable_special_addon'   => '1',
+				'special_addon_product'  => array(),
+				'css_icon_bg_color'      => '#ffffff',
+				'css_icon_color'         => '#ffffff',
+				'continue_shopping_text' => 'Continue Shopping',
+				'checkout_button_text'   => 'Na blagajno',
+				'cart_heading'           => 'Your Cart',
+			)
+		);
+		$defaults = Settings::defaults();
+
+		self::assertFalse( $settings['special_addon']['enabled'] );
+		self::assertSame( '', $settings['language']['continue_shopping'] );
+		self::assertSame( '', $settings['language']['title'] );
+		self::assertSame( 'Na blagajno', $settings['language']['checkout'] );
+		self::assertSame( $defaults['design']['floating_background'], $settings['design']['floating_background'] );
+		self::assertSame( $defaults['design']['floating_icon_color'], $settings['design']['floating_icon_color'] );
+		self::assertSame( array(), Settings::validation_errors( $settings ) );
+	}
+
+	/** A special add-on with a product and readable colors come over as they were. */
+	public function test_settings_funnelkit_showed_come_over(): void {
+		$settings = FunnelKitMigrator::transform_settings(
+			array(
+				'enable_special_addon'  => '1',
+				'special_addon_product' => 99,
+				'css_icon_bg_color'     => '#000000',
+				'css_icon_color'        => '#ffffff',
+			)
+		);
+
+		self::assertTrue( $settings['special_addon']['enabled'] );
+		self::assertSame( '#000000', $settings['design']['floating_background'] );
+		self::assertSame( '#ffffff', $settings['design']['floating_icon_color'] );
+		self::assertSame( '#000000', $settings['design']['floating_hover'] );
+		self::assertArrayNotHasKey( 'design.floating_hover', Settings::validation_errors( $settings ) );
+	}
+
 	/**
 	 * Running the importer twice updates owned rows without deleting legacy rows.
 	 */

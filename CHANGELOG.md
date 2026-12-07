@@ -2,6 +2,12 @@
 
 All notable changes to Starfiniti Cart for WooCommerce are documented here.
 
+## 1.5.3 - 2026-12-07
+
+- Speaks Croatian and German to the shopper: every word of the drawer, the header button and the messages, as it already spoke Slovenian. A store in either language had the drawer half in English.
+- The settings taken over from FunnelKit Cart leave out what FunnelKit Cart kept but did not show: a special add-on switched on without a product, and a floating button with its icon in the color of the button. Such a button gets the colors of this cart. Where only the hover color of this cart does not suit the icon, the button keeps its own color on hover.
+- The words FunnelKit Cart ships in English ("Your Cart", "Continue Shopping", "Checkout" and the like) are not taken over, so the cart uses its own words in the language of the store. Words the store wrote itself still come over.
+
 ## 1.5.2 - 2026-12-07
 
 - Works out the quantity limits of a cart item on WooCommerce before 10.1 too, which has no `wc_get_quantity_input_args()`: the drawer showed "The cart could not be refreshed" and listed nothing there. The limits come from the product and the same quantity filters WooCommerce applies to its quantity field. The check on real WooCommerce 9.0 now reads the limits of a product.

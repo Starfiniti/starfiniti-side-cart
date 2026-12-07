@@ -1,0 +1,341 @@
+# Croatian translation of Starfiniti Cart for WooCommerce.
+# Copyright (C) 2026 Starfiniti
+# This file is distributed under the same license as the Starfiniti Cart for WooCommerce plugin (GPL-3.0-or-later).
+# Covers every shopper-facing string; administration strings are not translated yet.
+msgid ""
+msgstr ""
+"Project-Id-Version: Starfiniti Cart for WooCommerce\n"
+"Report-Msgid-Bugs-To: https://github.com/Starfiniti/starfiniti-side-cart/issues\n"
+"Language-Team: Croatian\n"
+"Language: hr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Domain: starfiniti-cart\n"
+
+#: src/AddOn/SpecialAddOn.php:135
+msgid "That special add-on is no longer available."
+msgstr "Dodatak više nije dostupan."
+
+#: src/AddOn/SpecialAddOn.php:309
+msgid "That special add-on is unavailable."
+msgstr "Dodatak nije dostupan."
+
+#: src/AddOn/SpecialAddOn.php:321 src/AddOn/SpecialAddOn.php:335
+msgid "Choose an available add-on variation."
+msgstr "Odaberite dostupnu varijantu dodatka."
+
+#: src/AddOn/SpecialAddOn.php:328
+msgid "Choose all add-on options before selecting it."
+msgstr "Prije odabira dodatka odaberite sve opcije."
+
+#: src/AddOn/SpecialAddOn.php:367
+msgid "That special add-on could not be added."
+msgstr "Dodatak nije moguće dodati."
+
+#: src/Ajax/CartController.php:76
+msgid "Choose a valid cart item quantity."
+msgstr "Odaberite valjanu količinu."
+
+#: src/Ajax/CartController.php:82 src/Ajax/CartController.php:169
+msgid "That cart item could not be found."
+msgstr "Proizvod nije pronađen u košarici."
+
+#: src/Ajax/CartController.php:88 src/Ajax/CartController.php:255
+msgid "That product is unavailable."
+msgstr "Proizvod nije dostupan."
+
+#: src/Ajax/CartController.php:92
+msgid "This cart item has a fixed quantity."
+msgstr "Količinu ovog proizvoda nije moguće promijeniti."
+
+#: src/Ajax/CartController.php:98
+msgid "Choose a whole-number cart item quantity."
+msgstr "Količina mora biti cijeli broj."
+
+#: src/Ajax/CartController.php:110
+msgid "The cart item quantity could not be updated."
+msgstr "Količinu nije moguće promijeniti."
+
+#: src/Ajax/CartController.php:122
+#, php-format
+msgid "“%s” was updated."
+msgstr "Proizvod „%s” je ažuriran."
+
+#: src/Ajax/CartController.php:145
+msgid "Special add-on selected."
+msgstr "Dodatak je odabran."
+
+#: src/Ajax/CartController.php:146
+msgid "Special add-on removed."
+msgstr "Dodatak je uklonjen."
+
+#: src/Ajax/CartController.php:173
+msgid "This reward gift cannot be removed."
+msgstr "Ovaj poklon nije moguće ukloniti."
+
+#: src/Ajax/CartController.php:191
+msgid "Coupons are not enabled for this store."
+msgstr "Ova trgovina ne prima kupone."
+
+#: src/Ajax/CartController.php:197
+msgid "Enter a coupon code."
+msgstr "Unesite kod kupona."
+
+#: src/Ajax/CartController.php:202
+msgid "That coupon could not be applied."
+msgstr "Kupon nije moguće primijeniti."
+
+#: src/Ajax/CartController.php:225
+msgid "That coupon is not applied to the cart."
+msgstr "Taj kupon nije primijenjen u košarici."
+
+#: src/Ajax/CartController.php:228
+msgid "Coupon removed."
+msgstr "Kupon je uklonjen."
+
+#: src/Ajax/CartController.php:249
+msgid "That recommendation is no longer available."
+msgstr "Preporučeni proizvod više nije dostupan."
+
+#: src/Ajax/CartController.php:280
+msgid "That product could not be added to your cart."
+msgstr "Proizvod nije moguće dodati u košaricu."
+
+#: src/Ajax/CartController.php:294
+#, php-format
+msgid "“%s” was added to your cart."
+msgstr "Proizvod „%s” dodan je u košaricu."
+
+#: src/Ajax/CartController.php:308 src/Ajax/CartController.php:336
+msgid "Too many cart events were received. Try again later."
+msgstr "Previše zahtjeva. Pokušajte kasnije."
+
+#: src/Ajax/CartController.php:333
+msgid "That analytics event is not supported."
+msgstr "Taj događaj nije podržan."
+
+#: src/Ajax/CartController.php:353
+msgid "The cart event could not be recorded."
+msgstr "Događaj nije moguće zabilježiti."
+
+#: src/Ajax/CartController.php:422
+msgid "Choose an available product variation."
+msgstr "Odaberite dostupnu varijantu proizvoda."
+
+#: src/Ajax/CartController.php:428
+msgid "Choose options for this product before adding it."
+msgstr "Prije dodavanja odaberite opcije proizvoda."
+
+#: src/Ajax/CartController.php:457
+#, php-format
+msgid "The minimum allowed quantity is %s."
+msgstr "Najmanja dopuštena količina je %s."
+
+#: src/Ajax/CartController.php:462
+#, php-format
+msgid "The maximum allowed quantity is %s."
+msgstr "Najveća dopuštena količina je %s."
+
+#: src/Ajax/CartController.php:467
+#, php-format
+msgid "Quantity must increase in steps of %s."
+msgstr "Količina se mijenja u koracima od %s."
+
+#: src/Ajax/CartController.php:474
+msgid "That quantity is not available."
+msgstr "Ta količina nije na zalihi."
+
+#: src/Ajax/CartController.php:491
+#, php-format
+msgid "Only %s is currently available."
+msgstr "Trenutno je dostupno samo %s."
+
+#: src/Ajax/CartController.php:504
+msgid "The cart item could not be removed."
+msgstr "Proizvod nije moguće ukloniti."
+
+#: src/Ajax/CartController.php:515
+#, php-format
+msgid "“%s” was removed from your cart."
+msgstr "Proizvod „%s” uklonjen je iz košarice."
+
+#: src/Ajax/CartController.php:526 src/Cart/CartState.php:33
+msgid "The WooCommerce cart is unavailable."
+msgstr "Košarica trenutno nije dostupna."
+
+#: src/Ajax/CartController.php:540
+msgid "Your cart session expired. Refresh the page and try again."
+msgstr "Sesija košarice je istekla. Osvježite stranicu i pokušajte ponovno."
+
+#: src/Ajax/CartController.php:603
+msgid "The cart could not be refreshed."
+msgstr "Košaricu nije moguće osvježiti."
+
+#: src/Ajax/CartController.php:628
+msgid "The cart could not be updated. Please try again."
+msgstr "Košaricu nije moguće ažurirati. Pokušajte ponovno."
+
+#: src/Analytics/Privacy.php:76 src/Analytics/Privacy.php:92 src/Analytics/Privacy.php:114
+msgid "Starfiniti Cart analytics"
+msgstr "Analitika Starfiniti Cart"
+
+#: src/Cart/CartState.php:76
+#, php-format
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "%d proizvod"
+msgstr[1] "%d proizvoda"
+msgstr[2] "%d proizvoda"
+
+#: src/Cart/CartState.php:114 src/Rewards/RewardEngine.php:575
+msgid "Free gift"
+msgstr "Poklon"
+
+#: src/Cart/CartState.php:114 src/Frontend/Markup.php:132
+msgid "Special add-on"
+msgstr "Posebna ponuda"
+
+#: src/Cart/CartState.php:214
+msgid "Calculated at checkout"
+msgstr "Izračunava se na blagajni"
+
+#: src/Frontend/Frontend.php:80
+msgid "item"
+msgstr "proizvod"
+
+#: src/Frontend/Frontend.php:81
+msgid "items"
+msgstr "proizvoda"
+
+#: src/Frontend/Frontend.php:83
+#, php-format
+msgid "Decrease quantity for %s"
+msgstr "Smanji količinu: %s"
+
+#: src/Frontend/Frontend.php:85
+#, php-format
+msgid "Increase quantity for %s"
+msgstr "Povećaj količinu: %s"
+
+#: src/Frontend/Frontend.php:87
+#, php-format
+msgid "Quantity for %s"
+msgstr "Količina: %s"
+
+#: src/Frontend/Frontend.php:89
+#, php-format
+msgid "Remove %s from cart"
+msgstr "Ukloni iz košarice: %s"
+
+#: src/Frontend/Frontend.php:91
+#, php-format
+msgid "Remove coupon %s"
+msgstr "Ukloni kupon %s"
+
+#: src/Frontend/Frontend.php:93
+#, php-format
+msgid "You save %1$s (%2$d%%)"
+msgstr "Uštedite %1$s (%2$d %%)"
+
+#: src/Frontend/Frontend.php:95
+msgid "The cart could not be refreshed. Please try again."
+msgstr "Košaricu nije moguće osvježiti. Pokušajte ponovno."
+
+#: src/Frontend/Frontend.php:96
+msgid "Add to cart"
+msgstr "Dodaj u košaricu"
+
+#: src/Frontend/Frontend.php:97
+msgid "Choose options"
+msgstr "Odaberite opcije"
+
+#: src/Frontend/Frontend.php:99
+#, php-format
+msgid "Choose %s"
+msgstr "Odaberite %s"
+
+#: src/Frontend/Frontend.php:100
+msgid "Select add-on"
+msgstr "Odaberi dodatak"
+
+#: src/Frontend/Frontend.php:101
+msgid "Previous recommendation"
+msgstr "Prethodna preporuka"
+
+#: src/Frontend/Frontend.php:102
+msgid "Next recommendation"
+msgstr "Sljedeća preporuka"
+
+#: src/Frontend/Frontend.php:103
+msgid "Your cart session expired. Refreshing the cart…"
+msgstr "Sesija košarice je istekla. Osvježavam košaricu …"
+
+#: src/Frontend/Markup.php:28 src/Frontend/Markup.php:72
+msgid "Open cart"
+msgstr "Otvori košaricu"
+
+#: src/Frontend/Markup.php:88
+msgid "View cart"
+msgstr "Pregled košarice"
+
+#: src/Frontend/Markup.php:97
+msgid "Your cart"
+msgstr "Vaša košarica"
+
+#: src/Frontend/Markup.php:100
+msgid "Close cart"
+msgstr "Zatvori košaricu"
+
+#: src/Frontend/Markup.php:110
+msgid "Loading your cart…"
+msgstr "Učitavam košaricu …"
+
+#: src/Frontend/Markup.php:119
+msgid "Your cart is empty"
+msgstr "Košarica je prazna"
+
+#: src/Frontend/Markup.php:120
+msgid "Add something you love and it will appear here."
+msgstr "Dodajte nešto što vam se sviđa i pojavit će se ovdje."
+
+#: src/Frontend/Markup.php:121 src/Frontend/Markup.php:177
+msgid "Continue shopping"
+msgstr "Nastavi kupovati"
+
+#: src/Frontend/Markup.php:124
+msgid "Cart rewards"
+msgstr "Nagrade u košarici"
+
+#: src/Frontend/Markup.php:131
+msgid "Cart items"
+msgstr "Proizvodi u košarici"
+
+#: src/Frontend/Markup.php:143 src/Frontend/Markup.php:145
+msgid "Coupon code"
+msgstr "Kod kupona"
+
+#: src/Frontend/Markup.php:146
+msgid "Apply"
+msgstr "Primijeni"
+
+#: src/Frontend/Markup.php:170
+msgid "Proceed to checkout"
+msgstr "Na blagajnu"
+
+#: src/Frontend/Markup.php:195
+msgid "Express checkout"
+msgstr "Brzo plaćanje"
+
+#: src/Rewards/RewardEngine.php:193
+msgid "Reward: Free shipping"
+msgstr "Besplatna dostava"
+
+#: src/Rewards/RewardEngine.php:574
+msgid "Discount"
+msgstr "Popust"
+
+#: src/Rewards/RewardEngine.php:576
+msgid "Free shipping"
+msgstr "Besplatna dostava"
