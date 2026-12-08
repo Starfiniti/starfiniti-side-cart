@@ -285,7 +285,7 @@ final class FunnelKitMigrator {
 				'position'        => self::cart_position( $flat, (string) $defaults['cart']['position'] ),
 				'width'           => self::integer( $flat, array( 'cart_width', 'drawer_width', 'width' ), (int) $defaults['cart']['width'] ),
 				'auto_open'       => self::boolean( $flat, array( 'open_cart', 'auto_open', 'open_side_cart', 'ajax_add_to_cart' ), (bool) $defaults['cart']['auto_open'] ),
-				'floating_button' => self::boolean( $flat, array( 'enable_cart_icon', 'floating_button', 'show_floating_icon', 'cart_icon' ), (bool) $defaults['cart']['floating_button'] ),
+				'floating_button' => self::floating_button( $flat, (bool) $defaults['cart']['floating_button'] ),
 				'header_cart'     => self::boolean( $flat, array( 'enable_menu', 'header_cart' ), (bool) $defaults['cart']['header_cart'] ),
 				'coupons'         => self::boolean( $flat, array( 'enable_coupon', 'coupon', 'coupons' ), (bool) $defaults['cart']['coupons'] ),
 				'show_shipping'   => self::boolean( $flat, array( 'show_shipping', 'enable_shipping', 'shipping' ), (bool) $defaults['cart']['show_shipping'] ),
@@ -670,6 +670,26 @@ final class FunnelKitMigrator {
 		}
 
 		return true === $value || 1 === $value || in_array( strtolower( (string) $value ), array( '1', 'yes', 'true', 'on', 'enable', 'enabled' ), true );
+	}
+
+	/**
+	 * Whether the old cart showed a floating button. FunnelKit Cart shows it wherever its cart is shown ("cart_display":
+	 * the whole site or the WooCommerce pages), also beside a cart in the header, and leaves it out with "none". Its
+	 * "cart_icon" names the picture of the button, so it says nothing about whether the button is there.
+	 *
+	 * @param array<string, mixed> $flat     Legacy lookup map.
+	 * @param bool                 $fallback Fallback value.
+	 */
+	private static function floating_button( array $flat, bool $fallback ): bool {
+		$keys = array( 'enable_cart_icon', 'floating_button', 'show_floating_icon' );
+
+		if ( null !== self::scalar( $flat, $keys ) ) {
+			return self::boolean( $flat, $keys, $fallback );
+		}
+
+		$display = self::scalar( $flat, array( 'cart_display' ) );
+
+		return null === $display ? $fallback : 'none' !== strtolower( trim( (string) $display ) );
 	}
 
 	/**

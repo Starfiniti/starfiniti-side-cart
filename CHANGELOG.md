@@ -2,6 +2,10 @@
 
 All notable changes to Starfiniti Cart for WooCommerce are documented here.
 
+## 1.5.4 - 2026-12-08
+
+- The takeover from FunnelKit Cart keeps its floating button where FunnelKit Cart showed it: on every store that showed its cart on the whole site or on the WooCommerce pages, also beside a cart in the header. It read the name of the icon of FunnelKit Cart ("cart_1") as the switch of the button, so the button went missing, and on a store without a cart in the header the shopper could open the cart only by adding a product.
+
 ## 1.5.3 - 2026-12-07
 
 - Speaks Croatian and German to the shopper: every word of the drawer, the header button and the messages, as it already spoke Slovenian. A store in either language had the drawer half in English.

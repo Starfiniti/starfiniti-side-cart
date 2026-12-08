@@ -123,6 +123,38 @@ final class MigrationTest extends TestCase {
 	}
 
 	/**
+	 * FunnelKit Cart shows its floating button wherever the cart is shown, also beside a cart in the header. The name
+	 * of its icon ("cart_1") does not switch the button off.
+	 */
+	public function test_settings_floating_button_follows_where_funnelkit_showed_the_cart(): void {
+		$shown  = FunnelKitMigrator::transform_settings(
+			array(
+				'cart_display' => 'entire',
+				'cart_icon'    => 'cart_1',
+				'enable_menu'  => true,
+			)
+		);
+		$hidden = FunnelKitMigrator::transform_settings(
+			array(
+				'cart_display' => 'none',
+				'cart_icon'    => 'cart_1',
+				'enable_menu'  => true,
+			)
+		);
+		$off    = FunnelKitMigrator::transform_settings(
+			array(
+				'cart_display'     => 'entire',
+				'enable_cart_icon' => '0',
+			)
+		);
+
+		self::assertTrue( $shown['cart']['floating_button'] );
+		self::assertTrue( $shown['cart']['header_cart'] );
+		self::assertFalse( $hidden['cart']['floating_button'] );
+		self::assertFalse( $off['cart']['floating_button'] );
+	}
+
+	/**
 	 * Running the importer twice updates owned rows without deleting legacy rows.
 	 */
 	public function test_run_copies_legacy_rows_idempotently_and_keeps_legacy_data(): void {
