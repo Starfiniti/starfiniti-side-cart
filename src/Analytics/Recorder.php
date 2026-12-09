@@ -36,7 +36,9 @@ final class Recorder {
 	 * @param array<string, mixed> $metadata Bounded non-personal context.
 	 */
 	public static function record_cart_event( string $type, string $event_id, string $status, array $metadata = array() ): void {
-		$session_id = self::session_identifier();
+		// The browser already loads the checkout while a checkout click is recorded. WooCommerce refuses a checkout
+		// whose session changed in the meantime ("Your cart changed during checkout"), so this event only reads it.
+		$session_id = self::session_identifier( 'checkout_click' !== $type );
 		if ( '' === $session_id ) {
 			return;
 		}
@@ -50,10 +52,6 @@ final class Recorder {
 				'metadata'   => $metadata,
 			)
 		);
-
-		if ( 'checkout_click' === $type && WC()->session ) {
-			WC()->session->set( 'sfcart_checkout_clicked', true );
-		}
 	}
 
 	/**
@@ -62,11 +60,17 @@ final class Recorder {
 	 * @param WC_Order $order Checkout order.
 	 */
 	public static function attach_session_to_order( WC_Order $order ): void {
-		if ( ! WC()->session || ! WC()->session->get( 'sfcart_checkout_clicked', false ) ) {
+		if ( ! WC()->session ) {
 			return;
 		}
 
-		$order->update_meta_data( '_sfcart_session_id', self::session_identifier() );
+		$session_id = self::session_identifier( false );
+		// Sessions from before 1.5.5 still carry the old flag; newer clicks are found among the recorded events.
+		if ( ! WC()->session->get( 'sfcart_checkout_clicked', false ) && ! Repository::has_conversion( $session_id, 'checkout_click' ) ) {
+			return;
+		}
+
+		$order->update_meta_data( '_sfcart_session_id', $session_id );
 	}
 
 	/**
@@ -426,8 +430,10 @@ final class Recorder {
 
 	/**
 	 * Return a non-personal stable session identifier for anonymous events.
+	 *
+	 * @param bool $remember Store a new identifier in the WooCommerce session. Without it the session is only read.
 	 */
-	public static function session_identifier(): string {
+	public static function session_identifier( bool $remember = true ): string {
 		$session = WC()->session;
 		if ( $session ) {
 			$stored = $session->get( 'sfcart_analytics_id', '' );
@@ -436,9 +442,12 @@ final class Recorder {
 			}
 
 			$customer_id = $session->get_customer_id();
+			$customer_id = is_int( $customer_id ) ? (string) $customer_id : $customer_id;
 			$basis       = is_string( $customer_id ) && '' !== $customer_id ? $customer_id : wp_generate_uuid4();
 			$stored      = substr( hash_hmac( 'sha256', $basis, wp_salt( 'nonce' ) ), 0, 16 );
-			$session->set( 'sfcart_analytics_id', $stored );
+			if ( $remember ) {
+				$session->set( 'sfcart_analytics_id', $stored );
+			}
 			return $stored;
 		}
 

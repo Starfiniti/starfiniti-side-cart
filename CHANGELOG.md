@@ -2,6 +2,10 @@
 
 All notable changes to Starfiniti Cart for WooCommerce are documented here.
 
+## 1.5.5 - 2026-12-09
+
+- The checkout button of the drawer opens the WooCommerce Checkout block without the error "Your cart changed during checkout". The drawer recorded the click in the WooCommerce session while the browser was already loading the checkout, and from WooCommerce 11.3 the Checkout block refuses a session that changed in the meantime. The click is still recorded and still ties the order to the drawer, without writing to the session.
+
 ## 1.5.4 - 2026-12-08
 
 - The takeover from FunnelKit Cart keeps its floating button where FunnelKit Cart showed it: on every store that showed its cart on the whole site or on the WooCommerce pages, also beside a cart in the header. It read the name of the icon of FunnelKit Cart ("cart_1") as the switch of the button, so the button went missing, and on a store without a cart in the header the shopper could open the cart only by adding a product.

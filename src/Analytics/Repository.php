@@ -340,6 +340,25 @@ final class Repository {
 	}
 
 	/**
+	 * Whether one anonymous session already recorded an event of this type.
+	 *
+	 * @param string $session_id Anonymous session identifier.
+	 * @param string $type       Event type.
+	 */
+	public static function has_conversion( string $session_id, string $type ): bool {
+		global $wpdb;
+
+		$session_id = self::session_id( $session_id );
+		if ( '' === $session_id || ! is_object( $wpdb ) ) {
+			return false;
+		}
+
+		$table = Tables::conversions();
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		return null !== $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$table} WHERE session_id = %s AND type = %s LIMIT 1", $session_id, sanitize_key( $type ) ) );
+	}
+
+	/**
 	 * Resolve an existing row identifier by unique event key.
 	 *
 	 * @param string $table     Table name.

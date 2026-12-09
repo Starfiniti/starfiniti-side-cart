@@ -332,7 +332,10 @@ final class CartController {
 			if ( null === $event ) {
 				self::fail_tracking( __( 'That analytics event is not supported.', 'starfiniti-cart' ) );
 			}
-			if ( ! self::consume_analytics_quota() ) {
+			// The browser already loads the checkout while a checkout click is recorded, and WooCommerce refuses a
+			// checkout whose session changed in the meantime. That event counts only toward the shared rate limit.
+			$allowed = 'checkout_click' === $event['type'] ? PublicRateLimiter::consume() : self::consume_analytics_quota();
+			if ( ! $allowed ) {
 				self::fail_tracking( __( 'Too many cart events were received. Try again later.', 'starfiniti-cart' ), 429 );
 			}
 			Recorder::record_cart_event(
